@@ -5,6 +5,7 @@ import reviewIcon from "../assets/review.png";
 import analyticIcon from "../assets/analytic.png";
 import automationIcon from "../assets/automation.png";
 import settingsIcon from "../assets/settings.png";
+import starIcon from "../assets/starIcon.png";
 
 const THEME = "#379B91";
 const THEME_LIGHT = "#e8f5f4";
@@ -13,7 +14,8 @@ const navItems = [
   { icon: dashboardIcon, label: "Dashboard", path: "/", isImg: true },
   { icon: reviewIcon, label: "Review Hub", path: "/review-hub", isImg: true },
   { icon: analyticIcon, label: "Analytics", path: "/analytics", isImg: true },
-  { icon: automationIcon, label: "Automation Legs", path: "/automation", isImg: true },
+  { icon: starIcon, label: "Reputation Scorecard", path: "/reputation-scorecard", isImg: true },
+  { icon: automationIcon, label: "Automation Logs", path: "/automation", isImg: true },
   { icon: settingsIcon, label: "Settings", path: "/settings", isImg: true },
 ];
 
@@ -25,12 +27,16 @@ export default function Sidebar() {
     <aside
       style={{
         width: 220,
+        minWidth: 220,
+        maxWidth: 220,
         background: "#fff",
         borderRight: "1px solid #f0f0f0",
         display: "flex",
         flexDirection: "column",
         padding: "24px 12px",
         flexShrink: 0,
+        boxSizing: "border-box",
+        overflow: "hidden",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "0 8px 28px" }}>
@@ -43,26 +49,30 @@ export default function Sidebar() {
 
       <nav style={{ display: "flex", flexDirection: "column", gap: 2, flex: 1 }}>
         {navItems.map((n) => {
-          const active = pathname === n.path;
+          const active = pathname === n.path || pathname.startsWith(`${n.path}/`);
           return (
             <button
               key={n.label}
               onClick={() => navigate(n.path)}
               style={{
                 display: "flex",
+                flexDirection: "row",
                 alignItems: "center",
                 gap: 12,
                 padding: "10px 16px",
-                borderRadius: 10,
+                borderRadius: 12,
                 border: "none",
                 cursor: "pointer",
                 width: "100%",
+                boxSizing: "border-box",
                 background: active ? THEME_LIGHT : "transparent",
                 color: active ? THEME : "#6b7280",
                 fontWeight: active ? 700 : 500,
                 fontSize: 14,
                 textAlign: "left",
-                transition: "background .15s",
+                transition: "background .15s, color .15s",
+                flexShrink: 0,
+                alignSelf: "stretch",
               }}
             >
               <span style={{ color: active ? THEME : "#9ca3af", fontSize: 18, display: "flex", alignItems: "center" }}>

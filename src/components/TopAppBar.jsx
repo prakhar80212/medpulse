@@ -1,3 +1,5 @@
+import lastsyncIcon from "../assets/lastsyncIcon.png";
+
 export default function TopAppBar({ userName = "Dr. Sarah Chen", userRole = "Clinical Director" }) {
   return (
     <div
@@ -59,9 +61,7 @@ export default function TopAppBar({ userName = "Dr. Sarah Chen", userRole = "Cli
             whiteSpace: "nowrap",
           }}
         >
-          <svg width={9.33} height={9.33} viewBox="0 0 24 24" fill="#64748B">
-            <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm-9 5H9V7h2v2zm0 4H9v-2h2v2zm4-4h-2V7h2v2zm0 4h-2v-2h2v2zm2-8v2h-2V5h2zm-8 0v2H7V5h2zM5 7H3V5h2v2zm0 4H3V9h2v2zm0 4H3v-2h2v2zm14 2h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z"/>
-          </svg>
+          <img src={lastsyncIcon} alt="last sync" style={{ width: 9.33, height: 9.33, objectFit: "contain" }} />
           <span style={{ fontSize: 10, fontWeight: 700, color: "#64748B", fontFamily: "Inter, sans-serif", letterSpacing: 0.5 }}>
             LAST SYNCED: 2M AGO
           </span>
